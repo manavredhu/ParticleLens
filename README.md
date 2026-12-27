@@ -131,3 +131,30 @@ Related existing analyses: [ROOT dimuon spectrum methods](https://opendata.cern/
 **Development disclosure:** AI assistance was used substantially in project planning, implementation, testing and documentation. The project owner should reproduce the results, review the code and be able to explain the analysis before claiming it as portfolio work.
 
 Code: MIT. Data: CC0 1.0.
+
+## Production deployment
+
+ParticleLens includes a production HTTP backend built with Flask and Waitress, while preserving the original local dashboard and scientific analysis pipeline.
+
+### Run locally in production mode
+
+```bash
+uv sync --locked --no-dev
+uv run --locked --no-dev --offline python -m src.particlelens.production
+```
+
+Open http://127.0.0.1:8765 in your browser.
+
+### Cloud deployment
+
+The included `render.yaml` defines a Render web service with pinned Python and uv versions, locked dependencies, and an HTTP health-check endpoint at `/health`.
+
+The application validates the pinned scientific dataset before accepting requests. No external database or API credentials are required.
+
+### Verification
+
+- 95 automated tests passed locally with warnings treated as errors.
+- 34 production regression tests cover API behavior, scientific reconciliation, request validation, and frontend delivery.
+- Ruff linting and formatting checks passed.
+- Cloud deployment and Linux runtime verification remain pending.
+
