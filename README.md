@@ -158,3 +158,17 @@ The application validates the pinned scientific dataset before accepting request
 - Ruff linting and formatting checks passed.
 - Cloud deployment and Linux runtime verification remain pending.
 
+
+## Data attribution and disclaimer
+
+ParticleLens uses publicly available CMS Open Data distributed under
+the Creative Commons Zero v1.0 Universal (CC0-1.0) license.
+
+- Dataset: CMS MuRun2010B
+- DOI: https://doi.org/10.7483/OPENDATA.CMS.CB8H.MFFA
+- Source: https://opendata.cern.ch/record/700
+- Data license: https://creativecommons.org/publicdomain/zero/1.0/
+
+ParticleLens is an independent open-source project. Neither CERN nor
+the CMS experiment endorses this project or its findings.
+
