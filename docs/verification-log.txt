@@ -1,0 +1,45 @@
++ uv sync --locked --link-mode copy
+Using CPython 3.12.16 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+Creating virtual environment at: .venv
+Resolved 10 packages in 0.78ms
+Installed 8 packages in 146ms
+ + duckdb==1.4.4
+ + iniconfig==2.3.1
+ + numpy==2.2.6
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.1
+ + pytest==8.4.2
+ + ruff==0.14.10
++ uv run --locked --offline python -m src.particlelens --mode cached --output outputs/full
+PASS: 100000 events
+Report: outputs/full/report.html
++ uv run --locked --offline python -m src.particlelens --mode sample --output outputs/sample
+PASS: 10000 events
+Report: outputs/sample/report.html
++ uv run --locked ruff check .
+All checks passed!
++ uv run --locked ruff format --check .
+16 files already formatted
++ uv run --locked pytest -W error
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /tmp/particlelens-final.hN6Ia2
+configfile: pyproject.toml
+testpaths: tests
+collected 42 items
+
+tests/test_ingestion.py .............                                    [ 30%]
+tests/test_pipeline.py .......                                           [ 47%]
+tests/test_precision.py ......                                           [ 61%]
+tests/test_quality.py ................                                   [100%]
+
+============================== 42 passed in 5.47s ==============================
++ uv run --locked --offline python -
+full JSON + HTML byte-identical; source IDs: 47d09d16c01db9a45ce349c9730f032fdd22bf27980ecf524e7fb1fd84572cdb
+sample JSON + HTML byte-identical; source IDs: a1e72577337358aebccb355604831aa52d104a367dff8b588f30a4c535d0d47a
+
+$ uv run --locked python -m src.particlelens --mode live --output outputs/live
+PASS: 100000 events
+Report: outputs/live/report.html
+LIVE: exact SHA-256 and all analytical results match pinned full snapshot

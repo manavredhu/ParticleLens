@@ -1,0 +1,29 @@
+{
+  "record_url": "https://opendata.cern/record/700",
+  "doi": "10.7483/OPENDATA.CMS.CB8H.MFFA",
+  "license": "CC0-1.0",
+  "citation": "McCauley, Thomas (2014), Dimuon event information derived from the Run2010B public Mu dataset, CERN Open Data Portal.",
+  "provenance_note": "Full snapshot is the user-uploaded CSV from CERN record 700; independently downloaded live bytes matched its SHA-256 during the 2026-12-27 audit. CERN also advertised matching Adler-32 19050705 and length 15164517 bytes. The sample is 10,000 rows selected by SHA-256 rank of Run,Event, retaining source order.",
+  "full": {
+    "path": "data/MuRun2010B.csv.gz",
+    "rows": 100000,
+    "sha256": "47d09d16c01db9a45ce349c9730f032fdd22bf27980ecf524e7fb1fd84572cdb",
+    "uncompressed_bytes": 15164517
+  },
+  "sample": {
+    "path": "data/sample.csv.gz",
+    "rows": 10000,
+    "sha256": "a1e72577337358aebccb355604831aa52d104a367dff8b588f30a4c535d0d47a",
+    "uncompressed_bytes": 1516965
+  },
+  "upstream_verification": {
+    "checked_on": "2026-12-27",
+    "url": "https://opendata.cern/record/700/files/MuRun2010B.csv",
+    "live_sha256": "47d09d16c01db9a45ce349c9730f032fdd22bf27980ecf524e7fb1fd84572cdb",
+    "etag": "adler32:19050705",
+    "content_length": 15164517,
+    "last_modified": "2024-12-02T21:55:15Z",
+    "observed_rate_limit": 60,
+    "rate_limit_note": "HTTP header observed on audit date; window duration not documented or assumed."
+  }
+}

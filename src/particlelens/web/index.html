@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e2e8ea">
+<title>ParticleLens · Collision workbench</title>
+<link rel="stylesheet" href="/style.css?v=3">
+<script src="/app.js?v=3" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#workbench"><span class="brand-mark"><span></span></span><div>Particle<span>Lens</span><small>COLLISION WORKBENCH</small></div></a>
+  <nav aria-label="Workspace navigation"><a class="nav-link" href="#workbench">Collision lens</a><a class="nav-link" href="#catalog">Event explorer</a><a class="nav-link" href="#audit">Verification</a></nav>
+  <div class="dataset-label pending" id="dataset-label"><span class="dot"></span><span id="dataset-status">Validating snapshot…</span></div>
+  <span class="top-mode">CMS / RUN2010B</span>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="dataset-block"><div class="side-label">SOURCE <span class="read-only">LOCAL</span></div><h2>CMS dimuons</h2><p>CERN Open Data · 2010</p><div class="source-meter pending" id="source-meter"><span></span></div><div class="source-caption"><span>Record 700</span><span>CC0 1.0</span></div></div>
+  <div class="metrics" aria-live="polite">
+    <article class="metric"><span>Selected events</span><strong id="stat-events">—</strong><div class="meter" id="selection-meter" role="progressbar" aria-label="Share of source events selected" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><small id="stat-total">—</small></article>
+    <article class="metric"><span>Acquisition runs</span><strong id="stat-runs">—</strong><small id="run-total">—</small><div class="metric-accent"></div></article>
+    <article class="metric flagged"><span>Residual &gt; 0.01 GeV</span><strong id="stat-flagged">—</strong><small id="stat-percent">—</small><div class="metric-accent"></div></article>
+    <article class="metric"><span>Maximum |ΔM| · GeV</span><strong id="stat-max">—</strong><small id="stat-p95">—</small><div class="metric-accent"></div></article>
+  </div>
+  <form id="filters">
+    <div class="side-label">EVENT FILTERS</div>
+    <label>Acquisition run<select id="run" name="run_id"><option value="">All runs</option></select></label>
+    <label>Event ID<input id="event-id" name="event_id" type="number" min="1" placeholder="All events"></label>
+    <label>Charge pairing<select name="charge" id="charge"><option value="all">All charge pairs</option><option value="opposite">Opposite sign</option><option value="same">Same sign</option></select></label>
+    <label>Review status<select id="review" name="review"><option value="all">All validated events</option><option value="flagged">Residual &gt; 0.01 GeV</option></select></label>
+    <label>Published mass (GeV)</label>
+    <div class="range-inputs"><input name="min_mass" aria-label="Minimum mass" type="number" min="2" max="110" step="0.1" value="2"><span>–</span><input name="max_mass" aria-label="Maximum mass" type="number" min="2" max="110" step="0.1" value="110"></div>
+    <button class="primary" type="submit">Apply selection <span>→</span></button><button class="ghost reset" id="reset" type="button">Reset filters</button>
+  </form>
+  <div class="side-bottom"><div class="side-label">DATA PROVENANCE</div><a href="https://opendata.cern/record/700" target="_blank" rel="noreferrer">CERN Open Data ↗</a><p>Selected educational two-muon events. No detector hits or reconstructed trajectories.</p><p>Local analysis · no API keys</p></div>
+</aside>
+<main id="workbench">
+  <section class="intro"><div><div class="kicker">CMS OPEN DATA <span>/</span> NUMERICAL INTEGRITY</div><h1>Collision workbench<span>.</span></h1></div><div class="snapshot pending" id="snapshot-panel"><div class="dot"></div><span id="snapshot">Loading snapshot</span></div></section>
+  <div id="error" role="alert" hidden></div>
+  <div class="workspace">
+    <article class="panel viewer-panel">
+      <div class="panel-heading viewer-heading"><div><div class="panel-kicker"><span class="instrument-dot"></span> EVENT VISUALIZATION</div><h2>Momentum lens</h2><p id="viewer-event">Select an event</p></div><div class="event-steppers"><button class="ghost compact" id="event-back" aria-label="Previous event" title="Previous event">‹</button><button class="ghost compact" id="event-forward" aria-label="Next event" title="Next event">›</button></div></div>
+      <div class="viewer-shell">
+        <canvas id="viewer" tabindex="0" aria-label="Rotatable schematic detector-inspired apparatus and two measured momentum vectors. Use arrow keys to rotate, plus and minus to zoom." role="img"></canvas>
+        <div class="viewer-toolbar" role="group" aria-label="View controls">
+          <button class="view-btn" id="view-3d" aria-pressed="false">3D</button><button class="view-btn active" id="view-end" aria-pressed="true">XY</button><button class="view-btn" id="view-side" aria-pressed="false">XZ</button><span class="tool-divider"></span>
+          <button class="view-btn active" id="layer-toggle" aria-pressed="true" title="Toggle schematic layers">Layers</button><button class="view-btn" id="orbit-toggle" aria-pressed="false" title="Rotate automatically">Orbit</button><button class="view-btn" id="reset-view" title="Reset orientation">Reset</button>
+        </div>
+        <div class="lens-label"><span class="instrument-dot"></span> SCHEMATIC HOUSING<br><small>Not a detector reconstruction</small></div>
+        <div class="viewer-data"><span>EVENT MASS</span><strong id="hero-mass">—</strong><small>GeV · published</small></div>
+        <div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">1.0×</span><button id="zoom-in" aria-label="Zoom in">+</button></div>
+        <div class="viewer-help">Drag to rotate in 3D · scroll to zoom</div>
+      </div>
+      <div class="lens-readout">
+        <div class="muon-card"><span class="muon-id m1"><i></i> MUON 01</span><strong id="muon1-p">—</strong><small id="muon1-info">|p| · GeV</small></div>
+        <div class="muon-card"><span class="muon-id m2"><i></i> MUON 02</span><strong id="muon2-p">—</strong><small id="muon2-info">|p| · GeV</small></div>
+        <div class="muon-card vector-controls"><label for="vector-scale">Vector scaling</label><select id="vector-scale"><option value="direction">Direction only</option><option value="relative">Relative magnitude</option></select><small id="vector-note">Equal-length 3D arrows</small></div>
+      </div>
+      <div class="viewer-caption">Two measured momentum vectors. Layer radii, segment panels and guides are illustrative only; they represent neither detector hits nor particle tracks.</div>
+    </article>
+    <div class="right-stack">
+      <article class="panel spectrum-panel">
+        <div class="panel-heading"><div><h2>Mass spectrum</h2><p>Published / independently recomputed</p></div><span class="unit">GeV</span></div>
+        <div class="chart-tools"><label>Bin <select id="width"><option value="0.1">0.1</option><option value="0.25">0.25</option><option value="0.5" selected>0.5</option><option value="1">1</option><option value="2">2</option><option value="5">5</option></select></label><label><input type="checkbox" id="log-x"> Log mass</label><label><input type="checkbox" id="log-y" checked> Log count</label></div>
+        <div class="chart-shell"><canvas id="spectrum" aria-label="Interactive histogram of dimuon mass counts" role="img"></canvas><div id="chart-tip" hidden></div></div>
+        <div class="legend"><label><input type="checkbox" id="show-published" checked><i class="line blue"></i>Published</label><label><input type="checkbox" id="show-computed" checked><i class="line orange"></i>Recomputed</label><span><i class="line selected-mark"></i>Selected M</span></div>
+      </article>
+      <article class="panel residual-panel">
+        <div class="panel-heading"><div><h2>Residual profile</h2><p>Absolute mass difference · selected events</p></div><span class="unit">GeV</span></div>
+        <div id="residual-bands" class="residual-bands" aria-live="polite"></div>
+        <p class="chart-note">Bar lengths use log₁₀(count + 1); labels show exact counts.</p><button class="review-action" id="review-jump">Inspect flagged events <span>↗</span></button>
+      </article>
+      <article class="panel quick-verification">
+        <div class="panel-heading"><div><h2>Numerical verification</h2><p>Full source snapshot</p></div><span id="quick-status" class="status-chip">—</span></div>
+        <div class="quick-row"><span>SQL / NumPy float64</span><strong id="quick-delta">—</strong></div>
+        <div class="quick-row"><span>Flagged rounding overlap</span><strong id="quick-overlap">—</strong></div>
+        <div class="quick-row"><span>Blocking rules affected</span><strong id="quick-gates">—</strong></div>
+        <a class="verify-link" href="#audit">Inspect provenance and audit →</a>
+      </article>
+    </div>
+    <article class="panel table-panel" id="catalog">
+      <div class="panel-heading"><div><h2>Event catalog</h2><p>Select an event to inspect its measured vectors</p></div><label class="sort-label">Sort <select id="sort"><option value="residual">Largest residual</option><option value="event" selected>Run / event</option></select></label></div>
+      <div class="table-scroll"><table><thead><tr><th>Run / event</th><th>Published</th><th>Recomputed</th><th>|ΔM| GeV</th></tr></thead><tbody id="events"></tbody></table></div>
+      <div class="pagination"><button class="ghost" id="prev">← Previous</button><span id="page-info" aria-live="polite">—</span><button class="ghost" id="next">Next →</button></div>
+    </article>
+    <article class="panel detail-panel">
+      <div class="panel-heading"><div><h2>Event diagnostics</h2><p id="detail-id">No event selected</p></div><span id="event-review" class="status-chip">—</span></div>
+      <div class="detail-metrics"><div><small>Published M</small><strong id="d-published">—</strong></div><div><small>Recomputed M</small><strong id="d-computed">—</strong></div><div><small>|ΔM| · GeV</small><strong id="d-residual">—</strong></div></div>
+      <div class="projections"><div><h3>TRANSVERSE / XY</h3><canvas id="xy" aria-label="Transverse momentum projection"></canvas></div><div><h3>LONGITUDINAL / XZ</h3><canvas id="xz" aria-label="Longitudinal XZ momentum projection"></canvas></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Measurement</th><th class="m1">Muon 1</th><th class="m2">Muon 2</th></tr></thead><tbody id="muons"></tbody></table></div>
+      <p class="chart-note">Energy and momentum in GeV; φ in radians. Residual alone does not establish a data error.</p>
+    </article>
+  </div>
+  <section id="audit" class="panel audit-panel">
+    <div class="panel-heading"><div><h2>Numerical verification</h2><p>Whole-snapshot checks, independent of event filters</p></div><span class="status-chip positive" id="audit-status">—</span></div>
+    <div class="audit-grid">
+      <div><h3>Engine consistency</h3><div id="audit-precision"></div></div>
+      <div><h3>Data quality gates</h3><div id="audit-quality"></div></div>
+      <div><h3>Provenance</h3><p class="chart-note">Source SHA-256</p><code id="hash"></code><p id="doi"></p><p class="chart-note">Educational subset only. Decimal rounding intervals are not detector uncertainty.</p></div>
+    </div>
+  </section>
+  <footer>ParticleLens · Independent educational project · CERN/CMS Open Data record 700 · No official endorsement</footer>
+</main>
+</div>
+</body>
+</html>

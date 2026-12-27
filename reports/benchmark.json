@@ -1,0 +1,35 @@
+{
+  "rows": 100000,
+  "sha256": "47d09d16c01db9a45ce349c9730f032fdd22bf27980ecf524e7fb1fd84572cdb",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "duckdb": "1.4.4",
+  "numpy": "2.2.6",
+  "repeats": 7,
+  "warmups": 1,
+  "measurements_ms": {
+    "duckdb_create_and_fetch_ms": [
+      24.248500999874523,
+      23.87595699974554,
+      23.600579999765614,
+      22.91061500000069,
+      23.907164000320336,
+      22.89518199995655,
+      22.89518100042187
+    ],
+    "numpy_vector_and_array_ms": [
+      1.766464999946038,
+      2.0149520000813936,
+      1.7875670000648824,
+      2.259111000057601,
+      1.8043219997707638,
+      1.9754520003516518,
+      2.03309900007298
+    ]
+  },
+  "median_ms": {
+    "duckdb_create_and_fetch_ms": 23.600579999765614,
+    "numpy_vector_and_array_ms": 1.9754520003516518
+  },
+  "scope": "In-memory calculation only, excludes input parsing/setup. SQL creates the full event-level mass table and retrieves its mass column; NumPy computes and returns an array. The work and materialization differ: do not interpret their ratio as an end-to-end engine speedup."
+}
